@@ -14,6 +14,28 @@ function Word({ children, adj = 0 }: { children: React.ReactNode; adj?: number }
   );
 }
 
+// Decode effect: characters resolve left-to-right out of random glyphs.
+const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+/<>_";
+function decode(node: HTMLElement | null, duration = 900) {
+  if (!node) return;
+  const final = node.textContent ?? "";
+  const t0 = performance.now();
+  node.classList.add("is-decoding");
+  const tick = (now: number) => {
+    const p = Math.min(1, (now - t0) / duration);
+    const done = Math.floor(p * final.length);
+    let out = "";
+    for (let i = 0; i < final.length; i++) {
+      const c = final[i];
+      out += i < done || c === " " ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+    }
+    node.textContent = out;
+    if (p < 1) requestAnimationFrame(tick);
+    else { node.textContent = final; node.classList.remove("is-decoding"); }
+  };
+  requestAnimationFrame(tick);
+}
+
 let heroStarted = false;
 function Slot({ i }: { i: number }) {
   const s = SLOTS[i];
@@ -41,6 +63,7 @@ export function Hero() {
     const cueLine = el.querySelector(".home-hero__cue-line");
     heroStarted = true;
     el.querySelectorAll(".js-hide").forEach((n) => n.classList.remove("js-hide"));
+    const head = el.querySelector<HTMLElement>(".home-hero__lead-head");
     if (reducedMotion()) { gsap.set(ul, { clipPath: "inset(0 0% 0 0)" }); return; }
     const r = spring(tokens.reveal), s = spring(tokens.smooth);
     gsap.set(words, { yPercent: 108 });
@@ -53,8 +76,33 @@ export function Hero() {
         .to(slots, { clipPath: "inset(0% 0% 0% 0%)", stagger: 0.06, ...r }, 0.15)
         .to(ul, { clipPath: "inset(0 0% 0 0)", duration: 1.1, ease: "osmo" }, 0.42)
         .to(cue, { opacity: 1, y: 0, ...s }, 0.5)
-        .to(cueLine, { scaleY: 1, ...r }, 0.7);
+        .to(cueLine, { scaleY: 1, ...r }, 0.7)
+        .add(() => decode(head), 0.55)
+        .add(() => el.classList.add("is-live"), 1.5);
     });
+  }, []);
+
+  // Pointer FX (desktop only): slots tilt in 3D with a glare
+  useEffect(() => {
+    if (reducedMotion() || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const el = root.current!;
+
+    const offs = [...el.querySelectorAll<HTMLElement>(".home-slot")].map((slot) => {
+      gsap.set(slot, { transformPerspective: 700 });
+      const rx = gsap.quickTo(slot, "rotationX", { duration: 0.6, ease: "power3.out" });
+      const ry = gsap.quickTo(slot, "rotationY", { duration: 0.6, ease: "power3.out" });
+      const onMove = (e: PointerEvent) => {
+        const b = slot.getBoundingClientRect();
+        const x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+        ry((x - 0.5) * 16); rx((0.5 - y) * 16);
+        slot.style.setProperty("--gx", `${x * 100}%`); slot.style.setProperty("--gy", `${y * 100}%`);
+      };
+      const onLeave = () => { rx(0); ry(0); };
+      slot.addEventListener("pointermove", onMove);
+      slot.addEventListener("pointerleave", onLeave);
+      return () => { slot.removeEventListener("pointermove", onMove); slot.removeEventListener("pointerleave", onLeave); };
+    });
+    return () => offs.forEach((off) => off());
   }, []);
 
   // Slideshow: every 1100ms advance one slot, round-robin
@@ -95,6 +143,7 @@ export function Hero() {
           <span className="home-hero__line home-hero__line--1">
             <Word>Ideas.</Word>
             <Slot i={0} />
+            <span className="mascot-dock" aria-hidden />
           </span>
           <span className="home-hero__line home-hero__line--2 home-hero__line--indent">
             <Slot i={1} />

@@ -6,6 +6,7 @@ import { Grain, GridLines, ChromeEdges } from "@/components/chrome/Layers";
 import { ProgressiveBlur } from "@/components/chrome/ProgressiveBlur";
 import { ScrollMeter } from "@/components/chrome/ScrollMeter";
 import { HoverTag } from "@/components/chrome/HoverTag";
+import { Mascot } from "@/components/chrome/Mascot";
 import { Intro } from "@/components/chrome/Intro";
 import { Header } from "@/components/header/Header";
 
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Grain />
         <ProgressiveBlur />
         <ScrollMeter />
+        <Mascot />
         <HoverTag />
         <ChromeEdges />
       </body>
