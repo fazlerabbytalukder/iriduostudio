@@ -5,7 +5,7 @@ import { fireHeroGo, getLenis, spring } from "@/lib/motion";
 
 const COLS = 14;
 
-/** First-visit intro: orange columns, a black badge bounces across and lifts each column as it passes. */
+/** First-visit intro: primary-colour columns, a black badge bounces across and lifts each column as it passes. */
 export function Intro() {
   const root = useRef<HTMLDivElement>(null);
   const ball = useRef<HTMLDivElement>(null);

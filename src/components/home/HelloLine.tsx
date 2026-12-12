@@ -136,7 +136,7 @@ export function HelloLine() {
           <g transform={`translate(${box.ox} ${box.oy}) scale(${box.s})`}>
             <polygon className={`home-hello__screen${on.screen ? " is-on" : ""}`} points={layout.screen.map((p) => p.join(",")).join(" ")} />
             <path key={tall ? "t" : "w"} ref={path} className="home-hello__path" d={smoothPath(layout.line)} style={{ strokeDasharray: "99999 99999", strokeDashoffset: 99999 }} />
-            <circle ref={dot} r={3.2 / box.s} fill="#f54900" style={{ opacity: 0 }} />
+            <circle ref={dot} r={3.2 / box.s} fill="#4081f9" style={{ opacity: 0 }} />
           </g>
         )}
       </svg>

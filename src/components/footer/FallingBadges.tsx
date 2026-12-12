@@ -2,7 +2,13 @@
 import { useEffect, useRef } from "react";
 import { reducedMotion } from "@/lib/motion";
 
-const SHAPES = ["/images/shapes/orange_big_shape.svg", "/images/shapes/black_big_shape.svg", "/images/shapes/paper_big_shape.svg"];
+const SHAPES = [
+  "/images/shapes/primary_big_shape.svg",
+  "/images/shapes/black_big_shape.svg",
+  "/images/shapes/secondary_big_shape.svg",
+  "/images/shapes/paper_big_shape.svg",
+  "/images/shapes/accent_big_shape.svg",
+];
 
 /** Matter.js badges that fall onto the footer headline. Lazy-loaded, runs only while in view. */
 export function FallingBadges({ obstacles }: { obstacles: React.RefObject<HTMLElement | null> }) {
@@ -75,7 +81,7 @@ export function FallingBadges({ obstacles }: { obstacles: React.RefObject<HTMLEl
             restitution: 0.65,
             frictionAir: 0.002,
             angle: Math.random() * Math.PI,
-            render: { sprite: { texture: SHAPES[n % 3], xScale: SCALE, yScale: SCALE } },
+            render: { sprite: { texture: SHAPES[n % SHAPES.length], xScale: SCALE, yScale: SCALE } },
           })
         );
         n++;

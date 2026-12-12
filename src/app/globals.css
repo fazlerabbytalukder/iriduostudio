@@ -4,7 +4,9 @@
 @theme {
   --color-sand: #f5f5f4;
   --color-ink: #1c1917;
-  --color-main: #f54900;
+  --color-main: #4081f9;
+  --color-secondary: #00d8fc;
+  --color-accent: #00f49f;
   --color-stone: #a6a09b;
   --color-success: #0ba954;
   --font-sans: var(--font-saans), Arial, sans-serif;
@@ -16,7 +18,9 @@
 :root {
   --sand: #f5f5f4;
   --dark-brown: #1c1917;
-  --main: #f54900;
+  --main: #4081f9;      /* primary */
+  --secondary: #00d8fc; /* secondary */
+  --accent: #00f49f;    /* unique accent */
   --light-stone: #a6a09b;
   --success: #0ba954;
   --rule: color-mix(in srgb, #1c1917 22%, #f5f5f4);
@@ -116,7 +120,7 @@ main.page-main { position: relative; z-index: 2; background: var(--sand); }
 html.on-dark .grid-lines > i { border-color: rgba(245, 245, 244, .9); }
 html.on-dark .grid-lines { opacity: .09; }
 html.system-view .grid-lines { opacity: 1; }
-html.system-view .grid-lines > i { border-color: color-mix(in srgb, #f54900 50%, transparent); }
+html.system-view .grid-lines > i { border-color: color-mix(in srgb, #4081f9 50%, transparent); }
 @media (max-width: 767px) { .grid-lines > i:nth-child(n + 7) { display: none; } }
 
 /* ───────────── Chrome edges ───────────── */
@@ -433,7 +437,7 @@ html.on-dark .scroll-meter { color: var(--sand); }
   .kern__tag--alt::after { height: 4.6em; }
 }
 html.system-view .sys-inspect { outline: 1px dashed var(--main); outline-offset: -1px; }
-.sys-box { position: fixed; z-index: 1001; pointer-events: none; border: 1px solid var(--main); background: color-mix(in srgb, #f54900 8%, transparent); font-family: var(--font-office), monospace; font-size: 11px; color: var(--main); }
+.sys-box { position: fixed; z-index: 1001; pointer-events: none; border: 1px solid var(--main); background: color-mix(in srgb, #4081f9 8%, transparent); font-family: var(--font-office), monospace; font-size: 11px; color: var(--main); }
 .sys-box span { position: absolute; top: -1.6em; left: -1px; background: var(--main); color: var(--sand); padding: .2em .4em; white-space: nowrap; }
 
 /* ───────────── Footer ───────────── */
@@ -599,7 +603,7 @@ html[data-intro] .scroll-meter, html.menu-is-open .scroll-meter { opacity: 0; }
 
 /* ───────────── Hero: IRIDUO copy ───────────── */
 /* "LAUNCHED." is ~5.1em wide: cap the hero size so it never runs into the slot / off-screen */
-.home { --home-hero: min(19.1em, calc((88.5svh - var(--home-foot) - var(--home-header) - 7.5em) / 2.58), calc(9.7 * var(--about-col) / 5.1)); }
+.home { --home-hero: min(19.1em, calc((88.5svh - var(--home-foot) - var(--home-header) - 7.5em) / 2.58), calc(8.6 * var(--about-col) / 5.1)); }
 @media (min-width: 768px) and (max-width: 991px) {
   .home { --home-hero: min(13.2em, calc((88.5svh - var(--home-foot) - var(--home-header) - 5em) / 2.58), calc(12 * var(--about-col) / 5.15)); }
 }
@@ -612,3 +616,5 @@ html[data-intro] .scroll-meter, html.menu-is-open .scroll-meter { opacity: 0; }
 .home-hero__lead-head { display: block; color: var(--dark-brown); font-size: calc(1em / .62); line-height: 1.15; letter-spacing: -.013em; margin-bottom: .3em; }
 @media (min-width: 992px) { .home-hero__lead { grid-column: 7 / 13; } }
 @media (max-width: 767px) { .home-hero__lead-head { font-size: 1.3em; } }
+/* desktop: "LAUNCHED." starts one column in and stops just before the third image */
+@media (min-width: 992px) { .home-hero__line--3 { padding-left: calc(var(--about-col) + .04em); } }
