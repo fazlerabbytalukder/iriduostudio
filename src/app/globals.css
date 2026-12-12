@@ -596,3 +596,19 @@ html[data-intro] .scroll-meter, html.menu-is-open .scroll-meter { opacity: 0; }
   .hdr__logo img, .hdr__logo img[src] { height: 38px; width: 38px; border-radius: 9px; }
   .hdr__brand { font-size: 17px; }
 }
+
+/* ───────────── Hero: IRIDUO copy ───────────── */
+/* "LAUNCHED." is ~5.1em wide: cap the hero size so it never runs into the slot / off-screen */
+.home { --home-hero: min(19.1em, calc((88.5svh - var(--home-foot) - var(--home-header) - 7.5em) / 2.58), calc(9.7 * var(--about-col) / 5.1)); }
+@media (min-width: 768px) and (max-width: 991px) {
+  .home { --home-hero: min(13.2em, calc((88.5svh - var(--home-foot) - var(--home-header) - 5em) / 2.58), calc(12 * var(--about-col) / 5.15)); }
+}
+@media (max-width: 767px) {
+  .home { --home-hero: min(calc(5.92 * var(--about-col) / 3.66), calc(6 * var(--about-col) / 5.15)); }
+}
+.home-mark__ul { transform: scaleY(.5); transform-origin: top; }
+
+.home-hero__lead { color: var(--muted); font-size: max(15px, calc(var(--home-body-l) * .62)); line-height: 1.4; letter-spacing: -.005em; max-width: 36em; }
+.home-hero__lead-head { display: block; color: var(--dark-brown); font-size: calc(1em / .62); line-height: 1.15; letter-spacing: -.013em; margin-bottom: .3em; }
+@media (min-width: 992px) { .home-hero__lead { grid-column: 7 / 13; } }
+@media (max-width: 767px) { .home-hero__lead-head { font-size: 1.3em; } }

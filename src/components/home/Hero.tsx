@@ -91,19 +91,18 @@ export function Hero() {
   return (
     <section className="home-section home-hero" ref={root} aria-label="Intro">
       <div className="home-grid">
-        <h1 className="home-hero__title" aria-label="Hold. Scroll. Walk past.">
+        <h1 className="home-hero__title" aria-label="Ideas. Built. Launched.">
           <span className="home-hero__line home-hero__line--1">
-            <Word>Hold.</Word>
+            <Word>Ideas.</Word>
             <Slot i={0} />
           </span>
           <span className="home-hero__line home-hero__line--2 home-hero__line--indent">
             <Slot i={1} />
-            <Word adj={0.0049}>Scroll.</Word>
+            <Word>Built.</Word>
           </span>
           <span className="home-hero__line home-hero__line--3">
-            <Word adj={0.0168}>Walk</Word>{" "}
             <span className="home-mark">
-              <Word adj={-0.0373}>Past.</Word>
+              <Word>Launched.</Word>
               <span className="home-mark__ul" aria-hidden>
                 <img src="/images/underlines/underline-03.svg" alt="" />
               </span>
@@ -118,7 +117,8 @@ export function Hero() {
           <span>Scroll.</span>
         </div>
         <p className="home-hero__lead">
-          I design brands and build the websites that sell them. Everything else is details, and I like details.
+          <span className="home-hero__lead-head">We build apps that turn ideas into reality.</span>{" "}
+          From our own products on Google Play and the App Store to custom mobile applications for businesses, we design, develop, and launch digital experiences that matter.
         </p>
       </div>
     </section>
