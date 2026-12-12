@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="Inter Tight, Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00d8fc"/><stop offset=".55" stop-color="#2fb6f5"/><stop offset="1" stop-color="#4081f9"/></linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15141b"/><stop offset="1" stop-color="#2a2840"/></linearGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#0b2a5c" flood-opacity=".35"/></filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <g fill="#ffffff" opacity=".22"><circle cx="160" cy="160" r="90"/><circle cx="1080" cy="760" r="140"/><circle cx="1040" cy="140" r="50"/></g>
+  <!-- phone -->
+  <g filter="url(#sh)">
+    <rect x="470" y="200" width="260" height="540" rx="46" fill="#15141b"/>
+    <rect x="484" y="214" width="232" height="512" rx="34" fill="url(#scr)"/>
+  </g>
+  <rect x="560" y="226" width="80" height="20" rx="10" fill="#000"/>
+  <g fill="#ffffff" opacity=".9"><circle cx="530" cy="300" r="3"/><circle cx="680" cy="330" r="2.5"/><circle cx="560" cy="380" r="2"/><circle cx="660" cy="270" r="2"/><circle cx="520" cy="420" r="2.5"/></g>
+  <!-- rocket -->
+  <g transform="translate(600 430) rotate(30)">
+    <path d="M-22 70 Q0 170 22 70 Z" fill="url(#flame)"/>
+    <path d="M0 -120 C 46 -80 50 -10 34 60 H -34 C -50 -10 -46 -80 0 -120 Z" fill="#ffffff"/>
+    <circle cx="0" cy="-30" r="20" fill="#4081f9" stroke="#15141b" stroke-width="6"/>
+    <path d="M-34 20 L-66 70 L-34 60 Z" fill="#00f49f"/><path d="M34 20 L66 70 L34 60 Z" fill="#00f49f"/>
+    <rect x="-34" y="56" width="68" height="14" rx="4" fill="#c9cdd8"/>
+  </g>
+  <rect x="510" y="640" width="180" height="52" rx="26" fill="#00f49f"/>
+  <text x="600" y="674" fill="#0d2b20" font-size="24" font-weight="800" text-anchor="middle">Launched</text>
+  <!-- store pills (generic, no logos) -->
+  <g filter="url(#sh)">
+    <rect x="200" y="300" width="210" height="80" rx="24" fill="#15141b"/>
+    <rect x="222" y="318" width="44" height="44" rx="12" fill="#ffffff"/><path d="M234 352l10-24 10 24M238 344h12" fill="none" stroke="#15141b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="282" y="337" fill="#a7b0c8" font-size="16" font-weight="600">Live on</text><text x="282" y="364" fill="#ffffff" font-size="26" font-weight="800">iOS</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="790" y="470" width="230" height="80" rx="24" fill="#15141b"/>
+    <rect x="812" y="488" width="44" height="44" rx="12" fill="#00f49f"/><path d="M824 518l10 6 16-18" fill="none" stroke="#0d2b20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="872" y="507" fill="#a7b0c8" font-size="16" font-weight="600">Live on</text><text x="872" y="534" fill="#ffffff" font-size="26" font-weight="800">Android</text>
+  </g>
+  <!-- rating -->
+  <g filter="url(#sh)">
+    <rect x="780" y="250" width="220" height="70" rx="35" fill="#ffffff"/>
+    <text x="890" y="296" fill="#f5a524" font-size="32" font-weight="800" text-anchor="middle" letter-spacing="4">★★★★★</text>
+  </g>
+  <g filter="url(#sh)">
+    <rect x="230" y="520" width="180" height="70" rx="35" fill="#ffffff"/>
+    <text x="320" y="566" fill="#15141b" font-size="28" font-weight="800" text-anchor="middle">+10k users</text>
+  </g>
+  <path d="M440 210l10 22 22 10-22 10-10 22-10-22-22-10 22-10z" fill="#ffffff"/>
+  <path d="M770 640l8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="#ffffff"/>
+</svg>

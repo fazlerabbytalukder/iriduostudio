@@ -50,7 +50,7 @@ export function Work() {
               <p className="home-card__line">{c.line}</p>
             </div>
             <p className="home-card__line home-card__line--below">{c.lineMobile ?? c.line}</p>
-            <a className="home-card__image" href={c.href} data-hover-tag="Open the case" aria-label={`${c.project} case study`}>
+            <a className="home-card__image" href={c.href} data-hover-tag="View project" aria-label={`${c.project} case study`}>
               <Ph shot={c} sizes="(max-width:767px) 100vw, 100vw" />
             </a>
           </article>

@@ -18,7 +18,7 @@ let heroStarted = false;
 function Slot({ i }: { i: number }) {
   const s = SLOTS[i];
   return (
-    <a className={`home-slot${heroStarted ? "" : " js-hide"}`} href={s.layers[0].href} data-hover-tag="Open the case" data-slot={i} aria-label={`${s.layers[0].project} case study`}>
+    <a className={`home-slot${heroStarted ? "" : " js-hide"}`} href={s.layers[0].href} data-hover-tag={s.key === "custom" ? "Start your app" : `View ${s.layers[0].project}`} data-slot={i} aria-label={`${s.layers[0].project} case study`}>
       {s.layers.map((l, j) => (
         <Ph key={l.file} shot={l} sizes="(max-width:767px) 33vw, 16vw" eager={j === 0} style={{ zIndex: j === 0 ? 1 : 0 }} />
       ))}
