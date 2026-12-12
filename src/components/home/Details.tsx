@@ -181,7 +181,7 @@ export function Details() {
     <section className={`home-section home-details${isReady ? " is-ready" : ""}${touching ? " is-touching" : ""}`} data-dark ref={ref} aria-label="The boring part">
       <div className="home-grid home-details__top">
         <Label n="03">The boring part</Label>
-        <h2 className="home-statement home-details__a" data-reveal>I sweat the</h2>
+        <h2 className="home-statement home-details__a" data-reveal><span data-mascot-perch="after" data-mascot-msg="2">I sweat the</span></h2>
       </div>
       <div className="kern">
         <div className="kern__guides" aria-hidden>

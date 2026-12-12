@@ -39,7 +39,7 @@ export function Footer() {
       <div className="animated-footer" ref={inner}>
         <div className="footer__top">
           <div className="footer__talk-wrap">
-            <a className="footer__talk" href={`mailto:${EMAIL}`}>
+            <a className="footer__talk" href={`mailto:${EMAIL}`} data-mascot-perch="tr" data-mascot-msg="0">
               <span className="footer__talk-text">Let&apos;s talk</span> <span className="footer__talk-arrow" aria-hidden>→</span>
               <span className="footer__talk-ul" aria-hidden>
                 <img src="/images/underlines/underline-02.svg" alt="" />

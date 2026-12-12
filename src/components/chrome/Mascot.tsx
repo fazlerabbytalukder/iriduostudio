@@ -37,7 +37,7 @@ export function Mascot() {
     const el = root.current!;
     const calm = reducedMotion();
     let x = innerWidth, y = innerHeight, w = 90, rot = 0, lastY = scrollY, idleT = 0;
-    let ready = false, docked = true, hover = false, speaking = false;
+    let ready = false, docked = false, hover = false, speaking = false;
     const say = (v: boolean) => { if (v !== speaking) { speaking = v; setTalk(v); } };
     sayRef.current = say;
 
@@ -46,44 +46,71 @@ export function Mascot() {
       gsap.fromTo(el, { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.9, ease: "back.out(2)", delay: 1.1, onComplete: () => say(true) });
     });
 
+    // Perches: elements tagged [data-mascot-perch] that the mascot flies to and sits on.
+    //   fit = fill the element (hero corner) · tr = sit on its top-right corner · after = stand right after it
+    let perches: HTMLElement[] = [], perchT = 0, perchId: HTMLElement | null = null;
+    const place = (p: HTMLElement, r: DOMRect, fw: number) => {
+      const mode = p.dataset.mascotPerch;
+      if (mode === "fit") { const dw = (r.height * 0.9) / RATIO; return { x: r.left + (r.width - dw) / 2, y: r.top + r.height * 0.05, w: dw }; }
+      if (mode === "after") return { x: r.right + fw * 0.35, y: r.top + r.height / 2 - fw * RATIO * 0.6, w: fw };
+      return { x: r.right - fw * 0.75, y: r.top - fw * RATIO * 0.72, w: fw }; // tr
+    };
+
     const tick = () => {
       const vw = innerWidth, vh = innerHeight, sy = scrollY;
       const small = vw < 768;
-      // Floating pose: right side of the viewport, bobbing up and down with scroll
       const fw = small ? 52 : 72;
-      const fx = vw - fw - (small ? 14 : 28) + Math.sin(sy * 0.003) * (small ? 4 : 14);
-      const fy = vh * (small ? 0.72 : 0.62) + Math.sin(sy * 0.0022) * vh * (small ? 0.06 : 0.14);
-      let tx = fx, ty = fy, tw = fw;
+      if (--perchT <= 0) { perches = [...document.querySelectorAll<HTMLElement>("[data-mascot-perch]")]; perchT = 60; }
 
-      // Docked pose: the empty corner in the hero (desktop only)
-      const dock = document.querySelector<HTMLElement>(".mascot-dock");
-      const r = dock && dock.offsetParent ? dock.getBoundingClientRect() : null;
-      let k = 1;
-      if (r && r.height) {
-        const dw = (r.height * 0.9) / RATIO;
-        k = clamp(sy / (vh * 0.45), 0, 1);
-        const e = k * k * (3 - 2 * k); // smoothstep
-        tx = r.left + (r.width - dw) / 2 + (fx - r.left - (r.width - dw) / 2) * e;
-        ty = r.top + r.height * 0.05 + (fy - r.top - r.height * 0.05) * e;
-        tw = dw + (fw - dw) * e;
+      // nearest perch whose centre is comfortably on screen
+      let best: HTMLElement | null = null, bestD = Infinity, bestR: DOMRect | null = null;
+      for (const p of perches) {
+        if (!p.offsetParent && getComputedStyle(p).position !== "fixed") continue;
+        const r = p.getBoundingClientRect();
+        const cy = r.top + r.height / 2;
+        if (!r.width || cy < vh * 0.14 || cy > vh * 0.8) continue;
+        const d = Math.abs(cy - vh * 0.45);
+        if (d < bestD) { bestD = d; best = p; bestR = r; }
       }
-      const nowDocked = k < 0.05;
-      if (nowDocked !== docked) { docked = nowDocked; if (ready && !hover) say(docked); }
 
-      // Scroll velocity → lean + quick hop
+      let tx: number, ty: number, tw: number;
+      if (best && bestR) {
+        const t = place(best, bestR, fw);
+        tx = clamp(t.x, 8, vw - t.w - 8); ty = clamp(t.y, 70, vh - t.w * RATIO - 8); tw = t.w;
+      } else {
+        // wander: drift from side to side across the page as you scroll
+        const side = (Math.sin(sy * 0.0011 - 1.2) + 1) / 2;
+        tx = 16 + side * (vw - fw - 32);
+        ty = vh * (small ? 0.7 : 0.6) + Math.sin(sy * 0.0023) * vh * (small ? 0.05 : 0.12);
+        tw = fw;
+      }
+
+      if (best !== perchId) {
+        perchId = best;
+        if (ready && !hover) {
+          if (best) { const m = Number(best.dataset.mascotMsg); if (!Number.isNaN(m)) setMsg(m); say(true); idleT = 0; }
+          else say(false);
+        }
+      }
+      docked = !!best;
+
+      // move: springy follow, lean into the direction of travel and the scroll
       const v = sy - lastY; lastY = sy;
-      const lerp = calm ? 1 : 0.1;
-      x += (tx - x) * lerp; y += (ty - y) * lerp; w += (tw - w) * (calm ? 1 : 0.15);
-      rot += (clamp(v * 0.6, -18, 18) - rot) * 0.08;
+      const lerp = calm ? 1 : 0.085;
+      const dx = (tx - x) * lerp;
+      x += dx; y += (ty - y) * lerp; w += (tw - w) * (calm ? 1 : 0.12);
+      rot += (clamp(dx * 1.6 + v * 0.4, -22, 22) - rot) * 0.1;
       el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       el.style.setProperty("--w", `${w}px`);
       el.style.setProperty("--rot", `${calm ? 0 : rot}deg`);
+      el.classList.toggle("is-left", x + w / 2 < vw * 0.45);
+      el.classList.toggle("is-flying", Math.abs(dx) > 2.5);
 
-      // Floating: say something once scrolling has settled
+      // wandering: say something once scrolling has settled
       if (!docked && ready && !hover) {
         if (Math.abs(v) > 0.5) { idleT = 0; say(false); }
-        else if (++idleT === 90) say(true);       // ~1.5s still → speak
-        else if (idleT === 90 + 420) say(false);  // ~7s later → quiet
+        else if (++idleT === 90) say(true);
+        else if (idleT === 90 + 420) say(false);
       }
     };
     gsap.ticker.add(tick);

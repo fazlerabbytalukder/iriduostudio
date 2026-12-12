@@ -143,7 +143,7 @@ export function Hero() {
           <span className="home-hero__line home-hero__line--1">
             <Word>Ideas.</Word>
             <Slot i={0} />
-            <span className="mascot-dock" aria-hidden />
+            <span className="mascot-dock" data-mascot-perch="fit" data-mascot-msg="0" aria-hidden />
           </span>
           <span className="home-hero__line home-hero__line--2 home-hero__line--indent">
             <Slot i={1} />

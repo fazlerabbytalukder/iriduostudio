@@ -40,7 +40,7 @@ export function Work() {
   return (
     <section className="home-section home-work" id="work" ref={ref} aria-labelledby="work-title">
       <div className="home-grid home-work__head">
-        <Label n="02">A few things I&apos;ve made</Label>
+        <span className="mascot-perch-wrap" data-mascot-perch="after" data-mascot-msg="2"><Label n="02">A few things I&apos;ve made</Label></span>
       </div>
       <div className="home-stack">
         {CARDS.map((c) => (
