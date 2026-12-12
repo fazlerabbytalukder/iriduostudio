@@ -3,9 +3,10 @@ import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { getLenis, reducedMotion } from "@/lib/motion";
 import { FallingBadges } from "./FallingBadges";
+import { BRAND, EMAIL, YEAR } from "@/lib/brand";
 
 const LINKS = [
-  { label: "info@moisez.com", href: "mailto:info@moisez.com", cls: "footer__mail" },
+  { label: EMAIL, href: `mailto:${EMAIL}`, cls: "footer__mail" },
   { label: "Instagram", href: "https://www.instagram.com/" },
   { label: "LinkedIn", href: "https://www.linkedin.com/" },
   { label: "Behance", href: "https://www.behance.net/" },
@@ -38,7 +39,7 @@ export function Footer() {
       <div className="animated-footer" ref={inner}>
         <div className="footer__top">
           <div className="footer__talk-wrap">
-            <a className="footer__talk" href="mailto:info@moisez.com">
+            <a className="footer__talk" href={`mailto:${EMAIL}`}>
               <span className="footer__talk-text">Let&apos;s talk</span> <span className="footer__talk-arrow" aria-hidden>→</span>
               <span className="footer__talk-ul" aria-hidden>
                 <img src="/images/underlines/underline-02.svg" alt="" />
@@ -58,7 +59,7 @@ export function Footer() {
         </div>
         <FallingBadges obstacles={big} />
         <div className="footer__base">
-          <span>© 2026 Moiséz. All rights reserved.</span>
+          <span>© {YEAR} {BRAND}. All rights reserved.</span>
           <a href="#top" onClick={toTop}>Back to the top ↑</a>
         </div>
       </div>

@@ -2,6 +2,7 @@
 import { useRef } from "react";
 import { Label, useReveals } from "@/components/ui/Reveal";
 import { HelloLine } from "./HelloLine";
+import { BRAND } from "@/lib/brand";
 
 export function Hello() {
   const ref = useRef<HTMLElement>(null);
@@ -17,7 +18,7 @@ export function Hello() {
       <HelloLine />
       <div className="home-grid home-hello__bottom">
         <p className="home-hello__text" data-reveal>
-          I&apos;m Moiséz. I design brand identities and the interfaces that carry them, then I make the files myself: print-ready, sign-ready, code-ready.
+          This is {BRAND}. I design brand identities and the interfaces that carry them, then I make the files myself: print-ready, sign-ready, code-ready.
         </p>
         <p className="home-hello__muted" data-reveal>
           If it has to look right at three metres and at three centimetres, that&apos;s my favourite kind of problem.

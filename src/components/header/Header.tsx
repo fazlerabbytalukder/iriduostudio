@@ -1,16 +1,19 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { gsap } from "@/lib/gsap";
-import { spring, tokens } from "@/lib/motion";
-import { Clock } from "./Clock";
+import { useEffect, useState } from "react";
 import { Menu } from "./Menu";
+import { BRAND } from "@/lib/brand";
+
+const NAV = [
+  { label: "Work", href: "#work" },
+  { label: "About", href: "#hello" },
+  { label: "Contact", href: "#contact" },
+];
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [dark, setDark] = useState(false);
-  const roll = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const on = (e: Event) => {
@@ -22,35 +25,38 @@ export function Header() {
     return () => window.removeEventListener("mz:scroll", on);
   }, []);
 
-  const rollTo = (up: boolean) => gsap.to(roll.current, { yPercent: up ? -100 : 0, ...spring(tokens.micro), overwrite: true });
-  useEffect(() => { rollTo(open); }, [open]);
+  /** Smooth-scroll to a section via Lenis (falls back to native). */
+  const go = (e: React.MouseEvent, href: string) => {
+    const el = document.querySelector<HTMLElement>(href);
+    if (!el) return;
+    e.preventDefault();
+    setOpen(false);
+    const lenis = (window as unknown as { lenis?: { scrollTo: (t: HTMLElement, o?: object) => void } }).lenis;
+    if (lenis) lenis.scrollTo(el, { duration: 1.4 });
+    else el.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <>
       <header className={`hdr${hidden && !open ? " is-hidden" : ""}${dark ? " is-dark" : ""}${open ? " menu-open" : ""}`}>
         <div className="hdr__bar">
-          <Link href="/" className="hdr__logo" aria-label="Moiséz home" onClick={() => setOpen(false)}>
-            <img src="/images/moisez_logo.svg" alt="Moiséz" width={100} height={24} />
+          <Link href="/" className="hdr__logo" aria-label={`${BRAND} home`} onClick={() => setOpen(false)}>
+            <img src="/images/logo.png" alt="" width={44} height={44} />
+            <span className="hdr__brand">{BRAND}</span>
           </Link>
-          <p className="hdr__text hdr__loc" style={{ margin: 0 }}>
-            Based in Montevideo<br />
-            Working globally ( <Clock /> GMT-3)
-          </p>
-          <div className="hdr__text hdr__status">
-            <span className="led" aria-hidden />
-            <span>Available</span>
-          </div>
+          <nav className="hdr__nav" aria-label="Main">
+            {NAV.map((l) => (
+              <a key={l.href} href={l.href} className="ul-link" onClick={(e) => go(e, l.href)}>{l.label}</a>
+            ))}
+          </nav>
           <button
-            className="hdr__text hdr__menu"
+            className={`hdr__menu burger${open ? " is-open" : ""}`}
             aria-expanded={open}
             aria-controls="site-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            onMouseEnter={() => !open && rollTo(true)}
-            onMouseLeave={() => !open && rollTo(false)}
           >
-            <span className="roll">
-              <span ref={roll} data-text="Close">Menu</span>
-            </span>
+            <i /><i /><i />
           </button>
         </div>
       </header>

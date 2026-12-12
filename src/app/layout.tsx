@@ -15,12 +15,12 @@ const saans = Inter_Tight({ subsets: ["latin"], weight: ["300", "400", "500", "6
 const office = Source_Code_Pro({ subsets: ["latin"], weight: ["400"], variable: "--font-office", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Moiséz | Brand & Web Designer",
+  title: "IRIDUO Studio | Brand & Web Design",
   description:
-    "Brand identities, websites and interfaces you can hold, scroll and walk past. Designed and built by Moiséz, a designer and front-end developer in Montevideo.",
-  openGraph: { images: [{ url: "/images/og.jpg", width: 1200, height: 630 }], siteName: "Moiséz", locale: "en_US", type: "website" },
+    "Brand identities, websites and interfaces you can hold, scroll and walk past. Designed and built by IRIDUO Studio.",
+  openGraph: { images: [{ url: "/images/og.jpg", width: 1200, height: 630 }], siteName: "IRIDUO Studio", locale: "en_US", type: "website" },
   twitter: { card: "summary_large_image" },
-  icons: { apple: "/images/apple-touch-icon.png" },
+  icons: { icon: "/images/logo.png", apple: "/images/logo.png" },
   manifest: "/site.webmanifest",
 };
 export const viewport: Viewport = { themeColor: "#f5f5f4" };

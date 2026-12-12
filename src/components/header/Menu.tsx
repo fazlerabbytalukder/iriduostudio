@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { getLenis, spring, tokens } from "@/lib/motion";
+import { BRAND, EMAIL, YEAR } from "@/lib/brand";
 
 const ITEMS = [
   { label: "Home", href: "/", ul: "10" },
@@ -73,7 +74,7 @@ export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) 
           <div className="menu__facts">
           <div>
             <div className="menu__meta-label">Write to</div>
-            <a className="ul-link" href="mailto:info@moisez.com">info@moisez.com</a>
+            <a className="ul-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </div>
           <div>
             <div className="menu__meta-label">Socials</div>
@@ -84,7 +85,7 @@ export function Menu({ open, onClose }: { open: boolean; onClose: () => void }) 
             </div>
           </div>
           </div>
-          <div className="menu__copy">© 2026 Moiséz. All rights reserved.</div>
+          <div className="menu__copy">© {YEAR} {BRAND}. All rights reserved.</div>
         </div>
         <ul className="menu__list">
           {ITEMS.map((it) => (
