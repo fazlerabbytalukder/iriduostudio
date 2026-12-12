@@ -2,13 +2,8 @@
 import { useEffect, useRef } from "react";
 import { reducedMotion } from "@/lib/motion";
 
-const SHAPES = [
-  "/images/shapes/primary_big_shape.svg",
-  "/images/shapes/black_big_shape.svg",
-  "/images/shapes/secondary_big_shape.svg",
-  "/images/shapes/paper_big_shape.svg",
-  "/images/shapes/accent_big_shape.svg",
-];
+// Studio mark on rounded badges in the brand palette (256×256, transparent corners). Generated from logo.png.
+const SHAPES = ["blue", "ink", "cyan", "paper", "green", "sky"].map((c) => `/images/badges/badge-${c}.png`);
 
 /** Matter.js badges that fall onto the footer headline. Lazy-loaded, runs only while in view. */
 export function FallingBadges({ obstacles }: { obstacles: React.RefObject<HTMLElement | null> }) {
@@ -30,7 +25,7 @@ export function FallingBadges({ obstacles }: { obstacles: React.RefObject<HTMLEl
       const W = el.clientWidth + 2, H = el.clientHeight + 2;
       builtW = el.clientWidth;
       const mobile = innerWidth <= 767, tablet = innerWidth <= 991;
-      const COUNT = mobile ? 12 : 15;
+      const COUNT = mobile ? 4 : SHAPES.length; // one of each colour on desktop
       const SIZE = W / (mobile ? 6 : tablet ? 9 : 12.5);
       const SCALE = SIZE / 256;
 
@@ -73,11 +68,13 @@ export function FallingBadges({ obstacles }: { obstacles: React.RefObject<HTMLEl
       let n = 0;
       const spawn = setInterval(() => {
         if (n >= COUNT) return clearInterval(spawn);
-        const x = SIZE / 2 + Math.random() * (W - SIZE);
+        // first drop lands on the right side of the headline (desktop); mobile uses the full width
+        const from = mobile ? 0 : W * 0.32;
+        const x = from + SIZE / 2 + Math.random() * (W - from - SIZE);
         Composite.add(
           engine.world,
           Bodies.rectangle(x, -SIZE * (1 + Math.random()), SIZE, SIZE, {
-            chamfer: { radius: SIZE / 2 },
+            chamfer: { radius: SIZE * 0.3 },
             restitution: 0.65,
             frictionAir: 0.002,
             angle: Math.random() * Math.PI,

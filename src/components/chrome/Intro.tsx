@@ -5,7 +5,7 @@ import { fireHeroGo, getLenis, spring } from "@/lib/motion";
 
 const COLS = 14;
 
-/** First-visit intro: primary-colour columns, a black badge bounces across and lifts each column as it passes. */
+/** First-visit intro: primary-colour columns, the studio logo bounces across and lifts each column as it passes. */
 export function Intro() {
   const root = useRef<HTMLDivElement>(null);
   const ball = useRef<HTMLDivElement>(null);
@@ -75,7 +75,7 @@ export function Intro() {
         if (cx >= r.left + r.width / 2) liftCol(i);
       });
       ball.current!.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      img.style.transform = `rotate(${(x / (size / 2)) * 57.3}deg)`;
+      img.style.transform = `rotate(${Math.sin(x / (size * 0.9)) * 14}deg)`; // gentle wobble keeps the logo upright
       const h = 1 - Math.min(1, (floor - y) / (vh * 0.6));
       shadow.current!.style.transform = `translate3d(${x}px, ${floor + size * 0.92}px, 0) scale(${0.5 + h * 0.6})`;
       shadow.current!.style.opacity = String(0.25 + h * 0.75);
@@ -104,7 +104,7 @@ export function Intro() {
       <div className="intro__shadow" ref={shadow} />
       <div className="intro__ball" ref={ball}>
         <div style={{ width: "100%", height: "100%" }}>
-          <img src="/images/shapes/black_big_shape.svg" alt="" />
+          <img src="/images/logo.png" alt="" />
         </div>
       </div>
     </div>

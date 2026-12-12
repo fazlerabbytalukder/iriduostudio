@@ -59,8 +59,15 @@ export function Footer() {
         </div>
         <FallingBadges obstacles={big} />
         <div className="footer__base">
-          <span>© {YEAR} {BRAND}. All rights reserved.</span>
-          <a href="#top" onClick={toTop}>Back to the top ↑</a>
+          <span className="footer__copy">
+            © {YEAR} {BRAND}. All rights reserved.
+          </span>
+          <a className="footer__totop" href="#top" onClick={toTop}>
+            Back to top
+            <span className="footer__totop-icon" aria-hidden>
+              <svg viewBox="0 0 12 12"><path d="M6 10V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </span>
+          </a>
         </div>
       </div>
       <div className="footer__dim" ref={dim} aria-hidden />
