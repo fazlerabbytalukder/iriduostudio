@@ -1,0 +1,126 @@
+"use client";
+import { useEffect, useRef } from "react";
+import { gsap } from "@/lib/gsap";
+import { onHeroGo, reducedMotion, spring, tokens } from "@/lib/motion";
+import { SLOTS } from "@/lib/data";
+import { Ph } from "@/components/ui/Ph";
+
+// `adj`: per-word letter-spacing correction (em) so each word matches the original Saans width.
+function Word({ children, adj = 0 }: { children: React.ReactNode; adj?: number }) {
+  return (
+    <span className="home-word">
+      <span className="js-hide" style={adj ? { letterSpacing: `calc(-.043em + ${adj}em)` } : undefined}>{children}</span>
+    </span>
+  );
+}
+
+let heroStarted = false;
+function Slot({ i }: { i: number }) {
+  const s = SLOTS[i];
+  return (
+    <a className={`home-slot${heroStarted ? "" : " js-hide"}`} href={s.layers[0].href} data-hover-tag="Open the case" data-slot={i} aria-label={`${s.layers[0].project} case study`}>
+      {s.layers.map((l, j) => (
+        <Ph key={l.file} shot={l} sizes="(max-width:767px) 33vw, 16vw" eager={j === 0} style={{ zIndex: j === 0 ? 1 : 0 }} />
+      ))}
+    </a>
+  );
+}
+
+
+export function Hero() {
+  const root = useRef<HTMLElement>(null);
+
+
+  // Entrance
+  useEffect(() => {
+    const el = root.current!;
+    const words = el.querySelectorAll(".home-word > span");
+    const slots = el.querySelectorAll(".home-slot");
+    const ul = el.querySelector(".home-mark__ul img");
+    const cue = el.querySelector(".home-hero__cue");
+    const cueLine = el.querySelector(".home-hero__cue-line");
+    heroStarted = true;
+    el.querySelectorAll(".js-hide").forEach((n) => n.classList.remove("js-hide"));
+    if (reducedMotion()) { gsap.set(ul, { clipPath: "inset(0 0% 0 0)" }); return; }
+    const r = spring(tokens.reveal), s = spring(tokens.smooth);
+    gsap.set(words, { yPercent: 108 });
+    gsap.set(slots, { clipPath: "inset(0% 100% 0% 0%)" });
+    gsap.set(cue, { opacity: 0, y: "1em" });
+    gsap.set(cueLine, { scaleY: 0 });
+    return onHeroGo(() => {
+      gsap.timeline({ delay: 0.08 })
+        .to(words, { yPercent: 0, stagger: 0.035, ...r }, 0)
+        .to(slots, { clipPath: "inset(0% 0% 0% 0%)", stagger: 0.06, ...r }, 0.15)
+        .to(ul, { clipPath: "inset(0 0% 0 0)", duration: 1.1, ease: "osmo" }, 0.42)
+        .to(cue, { opacity: 1, y: 0, ...s }, 0.5)
+        .to(cueLine, { scaleY: 1, ...r }, 0.7);
+    });
+  }, []);
+
+  // Slideshow: every 1100ms advance one slot, round-robin
+  useEffect(() => {
+    if (reducedMotion()) return;
+    const el = root.current!;
+    const idx = SLOTS.map(() => 0);
+    let turn = 0, visible = true, paused = false;
+    const s = spring(tokens.smooth);
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 });
+    io.observe(el);
+    const over = (e: Event) => { paused = !!(e.target as Element).closest?.(".home-slot"); };
+    el.addEventListener("pointerover", over);
+    el.addEventListener("focusin", over);
+    el.addEventListener("pointerleave", () => (paused = false));
+    const id = setInterval(() => {
+      if (!visible || paused || document.hidden) return;
+      const si = turn % SLOTS.length;
+      turn++;
+      const slot = el.querySelector<HTMLAnchorElement>(`.home-slot[data-slot="${si}"]`);
+      if (!slot) return;
+      const layers = slot.querySelectorAll<HTMLElement>(".home-ph");
+      const cur = idx[si], next = (cur + 1) % layers.length;
+      idx[si] = next;
+      layers.forEach((l, j) => { l.style.zIndex = j === next ? "2" : j === cur ? "1" : "0"; });
+      gsap.fromTo(layers[next], { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", ...s });
+      const shot = SLOTS[si].layers[next];
+      slot.href = shot.href;
+      slot.setAttribute("aria-label", `${shot.project} case study`);
+    }, 1100);
+    return () => { clearInterval(id); io.disconnect(); el.removeEventListener("pointerover", over); el.removeEventListener("focusin", over); };
+  }, []);
+
+  return (
+    <section className="home-section home-hero" ref={root} aria-label="Intro">
+      <div className="home-grid">
+        <h1 className="home-hero__title" aria-label="Hold. Scroll. Walk past.">
+          <span className="home-hero__line home-hero__line--1">
+            <Word>Hold.</Word>
+            <Slot i={0} />
+          </span>
+          <span className="home-hero__line home-hero__line--2 home-hero__line--indent">
+            <Slot i={1} />
+            <Word adj={0.0049}>Scroll.</Word>
+          </span>
+          <span className="home-hero__line home-hero__line--3">
+            <Word adj={0.0168}>Walk</Word>{" "}
+            <span className="home-mark">
+              <Word adj={-0.0373}>Past.</Word>
+              <span className="home-mark__ul" aria-hidden>
+                <img src="/images/underlines/underline-03.svg" alt="" />
+              </span>
+            </span>
+            <Slot i={2} />
+          </span>
+        </h1>
+      </div>
+      <div className="home-grid home-hero__sub">
+        <div className="home-hero__cue mono" style={{ fontSize: "max(10px, var(--home-label))", letterSpacing: ".04em" }}>
+          <span className="home-hero__cue-line" />
+          <span>Scroll.</span>
+        </div>
+        <p className="home-hero__lead">
+          I design brands and build the websites that sell them. Everything else is details, and I like details.
+        </p>
+      </div>
+    </section>
+  );
+}
