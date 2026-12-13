@@ -17,10 +17,12 @@ const saans = Inter_Tight({ subsets: ["latin"], weight: ["300", "400", "500", "6
 const office = Source_Code_Pro({ subsets: ["latin"], weight: ["400"], variable: "--font-office", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "IRIDUO Studio | Brand & Web Design",
+  // absolute base for social preview images (og.jpg); change if the site lives on another domain
+  metadataBase: new URL("https://iriduostudio.com"),
+  title: "IRIDUO Studio | Mobile App Design & Development",
   description:
-    "Brand identities, websites and interfaces you can hold, scroll and walk past. Designed and built by IRIDUO Studio.",
-  openGraph: { images: [{ url: "/images/og.jpg", width: 1200, height: 630 }], siteName: "IRIDUO Studio", locale: "en_US", type: "website" },
+    "We design, build and launch mobile apps for iOS and Android, from our own products on Google Play and the App Store to custom apps for businesses.",
+  openGraph: { images: [{ url: "/images/og.jpg?v=2", width: 1200, height: 630, alt: "IRIDUO Studio: Ideas. Built. Launched." }], siteName: "IRIDUO Studio", locale: "en_US", type: "website" },
   twitter: { card: "summary_large_image" },
   icons: { icon: "/images/logo.png", apple: "/images/logo.png" },
   manifest: "/site.webmanifest",
