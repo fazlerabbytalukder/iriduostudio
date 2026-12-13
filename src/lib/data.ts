@@ -2,6 +2,9 @@
 export type Shot = { project: string; dir: string; file: string; tone: string; href: string; focus?: string; screen?: string; art?: string };
 
 export const PROJECTS = {
+  duosy: { name: "Duosy", dir: "duosy", tone: "#2a1140", href: "#work" },
+  duplix: { name: "Duplix", dir: "duplix", tone: "#14154a", href: "#work" },
+  custom: { name: "Custom apps", dir: "custom", tone: "#0b2460", href: "#contact" },
   tribu: { name: "Tribu", dir: "tribu", tone: "#3a1e12", href: "/work/tribu/" },
   tsg: { name: "TSG Ferretería", dir: "tsg-ferreteria", tone: "#22318a", href: "/work/tsg-ferreteria/" },
   m21: { name: "21 Movement Reset", dir: "21-movement-reset", tone: "#36412a", href: "/work/21-movement-reset/" },
@@ -24,13 +27,9 @@ export const SLOTS: { key: string; at: number; layers: Shot[] }[] = [
 ];
 
 export const CARDS: (Shot & { line: string; lineMobile?: string })[] = [
-  { ...shot("tribu", "tribu-2"), line: "A tech brand that didn't want to look like tech." },
-  { ...shot("tsg", "tsg-billboard"), line: "A hardware store that wanted to look as solid as the tools it sells." },
-  {
-    ...shot("m21", "21-movement-banner"),
-    line: "A workplace wellness brand that gets people out of their chairs without shouting at them.",
-    lineMobile: "A wellness brand that had to feel calm on an office wall and still read on a T-shirt tag.",
-  },
+  { ...shot("duosy", "duosy-banner"), line: "A couple & bestie widget app that keeps two people close, one tiny ritual a day." },
+  { ...shot("duplix", "duplix-banner"), line: "An app cloner that runs two accounts side by side, with a lock on every copy." },
+  { ...shot("custom", "custom-banner"), line: "Your idea, built for iOS and Android: from first sketch to live on both stores." },
 ];
 
 export const src = (s: Shot, w = 960) => `/images/work/${s.dir}/${s.file}-${w}.webp`;
