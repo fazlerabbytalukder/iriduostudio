@@ -9,6 +9,7 @@ import { HoverTag } from "@/components/chrome/HoverTag";
 import { Mascot } from "@/components/chrome/Mascot";
 import { Intro } from "@/components/chrome/Intro";
 import { Header } from "@/components/header/Header";
+import { BottomNav } from "@/components/chrome/BottomNav";
 
 // Saans (commercial) → Inter Tight substitute. Office Code Pro → Source Code Pro (its parent family).
 // Drop licensed files into /public/fonts and swap these for next/font/local (see spec §2.2).
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ProgressiveBlur />
         <ScrollMeter />
         <Mascot />
+        <BottomNav />
         <HoverTag />
         <ChromeEdges />
       </body>
