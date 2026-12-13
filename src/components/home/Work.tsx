@@ -56,10 +56,6 @@ export function Work() {
           </article>
         ))}
       </div>
-      <a className="home-seeall" href="/work/" data-reveal>
-        <span>See some of the stuff I&apos;ve made</span>
-        <span className="home-seeall__arrow" aria-hidden>→</span>
-      </a>
     </section>
   );
 }
