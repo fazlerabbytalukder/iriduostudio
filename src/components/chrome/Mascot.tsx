@@ -12,7 +12,7 @@ const MSGS: Msg[] = [
 ];
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
-const RATIO = 602 / 464; // mascot.svg height / width
+const RATIO = 379 / 440; // mascot-robot.svg height / width
 
 /**
  * Floating mascot. Sits in the hero's empty top-right corner, then lifts off and
@@ -59,7 +59,7 @@ export function Mascot() {
     const tick = () => {
       const vw = innerWidth, vh = innerHeight, sy = scrollY;
       const small = vw < 768;
-      const fw = small ? 52 : 72;
+      const fw = small ? 84 : 140; // travelling size (hero corner uses its own, larger fit)
       if (--perchT <= 0) { perches = [...document.querySelectorAll<HTMLElement>("[data-mascot-perch]")]; perchT = 60; }
 
       // nearest perch whose centre is comfortably on screen
@@ -150,7 +150,7 @@ export function Mascot() {
         </a>
       </div>
       <button ref={body} className="mascot__body" onClick={boop} aria-label="Say hi to the mascot">
-        <img src="/images/mascot.svg" alt="" draggable={false} />
+        <img src="/images/mascot-robot.svg" alt="" draggable={false} />
       </button>
     </div>
   );
