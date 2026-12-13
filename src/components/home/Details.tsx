@@ -63,7 +63,7 @@ export function Details() {
   return (
     <section className="home-section home-details" data-dark ref={ref} aria-label="From idea to launch">
       <div className="home-grid home-details__top">
-        <Label n="04">Idea to store</Label>
+        <Label n="05">Idea to store</Label>
         <h2 className="home-statement home-details__a" data-reveal><span data-mascot-perch="after" data-mascot-msg="2">From first sketch to</span></h2>
       </div>
       <div className="kern">

@@ -17,13 +17,21 @@ export function SmoothScroll() {
     const flags = () => {
       const y = window.scrollY;
       const root = document.documentElement;
-      const dark = document.querySelector<HTMLElement>("[data-dark]");
-      let onDark = false;
-      if (dark) {
+      // any number of dark sections can flip the header / page flags
+      let onDark = false, midDark = false;
+      document.querySelectorAll<HTMLElement>("[data-dark]").forEach((dark) => {
         const r = dark.getBoundingClientRect();
-        onDark = r.top <= 36 && r.bottom >= 36;
-        root.classList.toggle("on-dark", r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5);
-      }
+        if (r.top <= 36 && r.bottom >= 36) onDark = true;
+        if (r.top < innerHeight * 0.5 && r.bottom > innerHeight * 0.5) midDark = true;
+      });
+      root.classList.toggle("on-dark", midDark);
+      // sections with solid cards hide the grid-line overlay while they fill the middle of the viewport
+      let solid = false;
+      document.querySelectorAll<HTMLElement>("[data-solid]").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < innerHeight * 0.55 && r.bottom > innerHeight * 0.45) solid = true;
+      });
+      root.classList.toggle("grid-off", solid);
       root.classList.toggle("hdr-dark", onDark);
       const dir = y > lastY + 2 ? 1 : y < lastY - 2 ? -1 : 0;
       if (dir === 1 && y > 120) root.style.setProperty("--header-hidden", "1");

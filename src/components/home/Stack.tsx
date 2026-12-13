@@ -46,7 +46,7 @@ export function Stack() {
   return (
     <section className="home-section home-stack-sec" id="stack" ref={ref} aria-label="Our tech stack">
       <div className="home-grid home-stack-sec__top">
-        <Label n="03">Our tech stack</Label>
+        <Label n="04">Our tech stack</Label>
         <h2 className="home-statement home-stack-sec__title" data-reveal>Proven tools for apps that keep working after launch.</h2>
         <p className="home-stack-sec__aside" data-reveal>
           <span className="home-stack-sec__count">{COUNT}+</span>
